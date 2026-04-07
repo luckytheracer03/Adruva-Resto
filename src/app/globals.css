@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: var(--theme-primary);
+  --color-primary-dark: var(--theme-primary-dark);
+  --color-active: var(--theme-active);
+  
+  --color-bg: var(--theme-bg);
+  --color-surface: var(--theme-surface);
+  --color-surface-hover: var(--theme-surface-hover);
+  
+  --color-text: var(--theme-text);
+  --color-text-muted: var(--theme-text-muted);
+  
+  --color-border: var(--theme-border);
+  
+  /* Status Colors */
+  --color-success: var(--theme-success);
+  --color-warning: var(--theme-warning);
+  --color-danger: var(--theme-error);
+  --color-info: var(--theme-info);
+}
+
+:root {
+  /* LIGHT THEME (Default) */
+  --theme-primary: #2563EB;
+  --theme-primary-dark: #1D4ED8;
+  --theme-active: #2563EB;
+  
+  --theme-bg: #F9FAFB;
+  --theme-surface: #FFFFFF;
+  --theme-surface-hover: #F3F4F6;
+  
+  --theme-text: #111827;
+  --theme-text-muted: #6B7280;
+  
+  --theme-border: #E5E7EB;
+
+  --theme-success: #16A34A;
+  --theme-warning: #F59E0B;
+  --theme-error: #DC2626;
+  --theme-info: #3B82F6;
+}
+
+[data-theme='dark'] {
+  --theme-primary: #3B82F6;
+  --theme-primary-dark: #2563EB;
+  --theme-active: #3B82F6;
+  
+  --theme-bg: #0F172A;
+  --theme-surface: #1E293B;
+  --theme-surface-hover: #334155;
+  
+  --theme-text: #F9FAFB;
+  --theme-text-muted: #94A3B8;
+  
+  --theme-border: #334155;
+
+  --theme-success: #16A34A;
+  --theme-warning: #F59E0B;
+  --theme-error: #DC2626;
+  --theme-info: #3B82F6;
+}
+
+[data-theme='modern'] {
+  --theme-primary: #7C3AED;
+  --theme-primary-dark: #6D28D9;
+  --theme-active: #7C3AED;
+  
+  --theme-bg: #0B0F19;
+  --theme-surface: rgba(255, 255, 255, 0.05);
+  --theme-surface-hover: rgba(255, 255, 255, 0.1);
+  
+  --theme-text: #E2E8F0;
+  --theme-text-muted: #94A3B8;
+  
+  --theme-border: rgba(255, 255, 255, 0.15);
+
+  --theme-success: #10B981;
+  --theme-warning: #F59E0B;
+  --theme-error: #EF4444;
+  --theme-info: #0EA5E9;
+}
+
+/* Base styles depending on themes */
+body {
+  background-color: var(--theme-bg);
+  color: var(--theme-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+[data-theme='modern'] .modern-glass {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+}
+
+[data-theme='modern'] .modern-rounded {
+  border-radius: 24px;
+}
